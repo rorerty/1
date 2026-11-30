@@ -10,9 +10,10 @@
     --bg:#F4EEE3; --win:#FFFDF8; --bar:#FAF4E8; --ink:#2A2721; --muted:#8A8376; --line:#EADFCD;
     --accent:#AD7949; --accent2:#6E8F6A; --soft:#F4EBDC; --shadow:0 12px 28px rgba(96,74,42,.13);
   }
-  html[data-theme="sage"]{
-    --bg:#E9EFE6; --win:#FDFEFB; --bar:#F2F7F0; --ink:#243026; --muted:#78897C; --line:#D9E5D7;
-    --accent:#4F8261; --accent2:#8FB295; --soft:#E6F0E2; --shadow:0 12px 28px rgba(46,74,52,.14);
+  html[data-theme="sage"],html[data-theme="pastel"]{
+    --bg:#F2EDE1; --win:#FCF8EF; --bar:#F7F2E7; --ink:#3A463C; --muted:#8C9387; --line:#E3DBCB;
+    --accent:#7C9480; --accent2:#C3D2BC; --btn:#5F7A5E; --soft:#E7EDE1; --shadow:0 6px 16px rgba(60,78,62,.07);
+    --q1:#8FA98C; --q2:#B7C7AE; --q3:#D2B57F; --q4:#A9A79B;
   }
   html[data-theme="navy"]{
     --bg:#0C1220; --win:#141C2B; --bar:#19222F; --ink:#E9EEF7; --muted:#8492A8; --line:#27324A;
@@ -129,7 +130,7 @@
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var THEMES = ['cream','sage','navy','blush','emerald'];
+  var THEMES = ['cream','sage','pastel','navy','blush','emerald'];
   var theme = (q.get('theme') || 'cream').toLowerCase();
   document.documentElement.setAttribute('data-theme', THEMES.indexOf(theme) >= 0 ? theme : 'cream');
   var title = (q.get('title') || '').trim() || '오늘의 다짐';
