@@ -110,11 +110,67 @@
   @media (max-width:360px){ .ghost:nth-of-type(4){display:none} }
   @media (prefers-reduced-motion:reduce){ .rfg{transition:none} }
 </style>
+
+<style id="paper-theme">
+  /* ——— paper: editorial minimal ——— */
+  html[data-theme="paper"]{
+    --bg:#FFFFFF; --win:#FFFFFF; --bar:#FFFFFF; --ink:#1D1C1A; --muted:#8B867C; --line:#E8E6E1;
+    --accent:#2B2926; --accent2:#CFC8BA; --btn:#232120; --soft:#F3F1EA; --shadow:none;
+    --warn:#A2673F; --q1:#8C9A88; --q2:#C6CEBD; --q3:#C9AC82; --q4:#B6B2A9;
+  }
+  html[data-theme="paper"],html[data-theme="paper"] body{background:#FFFFFF}
+  html[data-theme="paper"] body{padding:0}
+  html[data-theme="paper"] .win{border:1px solid #E8E6E1; border-radius:4px; box-shadow:none; background:#FFFFFF}
+  html[data-theme="paper"] .win::after{display:none}
+  html[data-theme="paper"] .bar{background:#FFFFFF; border-bottom:1px solid #E8E6E1; height:32px; flex:0 0 32px; padding:0 16px; gap:0}
+  html[data-theme="paper"] .lights{display:none !important}
+  html[data-theme="paper"] .ttl{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+    font-size:9.5px; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+    color:#8B867C; opacity:1; max-width:66%;
+  }
+  html[data-theme="paper"] .clock,
+  html[data-theme="paper"] .stamp,
+  html[data-theme="paper"] .todaybadge,
+  html[data-theme="paper"] .tz,
+  html[data-theme="paper"] .date,
+  html[data-theme="paper"] .prog .pct{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+    font-size:9.5px; letter-spacing:.08em; color:#B3ADA3; font-variant-numeric:tabular-nums;
+  }
+  html[data-theme="paper"] .track{background:#EFEDE7; border-radius:0; height:2px}
+  html[data-theme="paper"] .fill{background:#2B2926; border-radius:0}
+</style>
+<style>
+  html[data-theme="paper"] main{padding:16px 16px 14px}
+  html[data-theme="paper"] .rbg{stroke:#EFEDE7; stroke-width:5}
+  html[data-theme="paper"] .rfg{stroke:#2B2926; stroke-width:5}
+  html[data-theme="paper"] .time{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+    font-weight:400; letter-spacing:-.01em; color:#1D1C1A;
+  }
+  html[data-theme="paper"] .modelbl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9px; letter-spacing:.14em; color:#A9A399}
+  html[data-theme="paper"] .m{
+    border:0; border-bottom:1px solid transparent; border-radius:0; padding:5px 2px; margin-right:10px;
+    font-size:11px; color:#A9A399; letter-spacing:.02em;
+  }
+  html[data-theme="paper"] .m:hover{color:#1D1C1A; border-color:transparent}
+  html[data-theme="paper"] .m.active{background:transparent; color:#1D1C1A; border-bottom-color:#1D1C1A; font-weight:500}
+  html[data-theme="paper"] .primary{
+    background:#232120; color:#FFFFFF; border-radius:2px; font-weight:500; letter-spacing:.04em;
+  }
+  html[data-theme="paper"] .primary.pause{background:transparent; color:#1D1C1A; border:1px solid #1D1C1A; box-shadow:none}
+  html[data-theme="paper"] .ghost{border:1px solid #E8E6E1; border-radius:2px; color:#8B867C}
+  html[data-theme="paper"] .ghost:hover{border-color:#C9C3B9; color:#1D1C1A}
+  html[data-theme="paper"] .stats{color:#A9A399; font-size:10px}
+  html[data-theme="paper"] .stats b{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-weight:400; font-size:13px; color:#1D1C1A}
+  html[data-theme="paper"] .dots i{background:#E3DFD7}
+  html[data-theme="paper"] .dots i.on{background:#2B2926}
+</style>
 </head>
 <body>
 <div class="win">
   <div class="bar">
-    <div class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></div>
     <div class="ttl" id="ttl">집중 타이머</div>
     <div class="spacer"></div>
     <div class="todaybadge">오늘 <b id="badge">0</b>세션</div>
@@ -165,6 +221,8 @@
   var q = new URLSearchParams(location.search);
   var THEMES = ['cream','sage','pastel','navy','blush'];
   var theme = (q.get('theme') || 'cream').toLowerCase();
+  if(theme === 'sage') theme = 'paper';
+  if(THEMES.indexOf('paper') < 0) THEMES.push('paper');
   document.documentElement.setAttribute('data-theme', THEMES.indexOf(theme) >= 0 ? theme : 'cream');
   var title = (q.get('title') || '').trim() || '집중 타이머';
   document.getElementById('ttl').textContent = title;

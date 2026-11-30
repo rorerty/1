@@ -101,11 +101,58 @@
   }
   @media (prefers-reduced-motion:reduce){ .d.flip{animation:none} .colon.blink{animation:none} }
 </style>
+
+<style id="paper-theme">
+  /* ——— paper: editorial minimal ——— */
+  html[data-theme="paper"]{
+    --bg:#FFFFFF; --win:#FFFFFF; --bar:#FFFFFF; --ink:#1D1C1A; --muted:#8B867C; --line:#E8E6E1;
+    --accent:#2B2926; --accent2:#CFC8BA; --btn:#232120; --soft:#F3F1EA; --shadow:none;
+    --warn:#A2673F; --q1:#8C9A88; --q2:#C6CEBD; --q3:#C9AC82; --q4:#B6B2A9;
+  }
+  html[data-theme="paper"],html[data-theme="paper"] body{background:#FFFFFF}
+  html[data-theme="paper"] body{padding:0}
+  html[data-theme="paper"] .win{border:1px solid #E8E6E1; border-radius:4px; box-shadow:none; background:#FFFFFF}
+  html[data-theme="paper"] .win::after{display:none}
+  html[data-theme="paper"] .bar{background:#FFFFFF; border-bottom:1px solid #E8E6E1; height:32px; flex:0 0 32px; padding:0 16px; gap:0}
+  html[data-theme="paper"] .lights{display:none !important}
+  html[data-theme="paper"] .ttl{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+    font-size:9.5px; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+    color:#8B867C; opacity:1; max-width:66%;
+  }
+  html[data-theme="paper"] .clock,
+  html[data-theme="paper"] .stamp,
+  html[data-theme="paper"] .todaybadge,
+  html[data-theme="paper"] .tz,
+  html[data-theme="paper"] .date,
+  html[data-theme="paper"] .prog .pct{
+    font-family:ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
+    font-size:9.5px; letter-spacing:.08em; color:#B3ADA3; font-variant-numeric:tabular-nums;
+  }
+  html[data-theme="paper"] .track{background:#EFEDE7; border-radius:0; height:2px}
+  html[data-theme="paper"] .fill{background:#2B2926; border-radius:0}
+</style>
+<style>
+  html[data-theme="paper"] main{padding:16px 16px 14px}
+  html[data-theme="paper"] .d{
+    font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif;
+    font-weight:400; letter-spacing:-.02em; color:#1D1C1A;
+  }
+  html[data-theme="paper"] .colon{color:#C9C3B9}
+  html[data-theme="paper"] .below b{font-weight:500; color:#3A3833; font-size:11px; letter-spacing:.02em}
+  html[data-theme="paper"] .secs{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9px; color:#B3ADA3; letter-spacing:.08em}
+  html[data-theme="paper"] .qlbl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:8.5px; letter-spacing:.18em; color:#A9A399}
+  html[data-theme="paper"] .qtext{
+    font-family:"Nanum Myeongjo","Noto Serif KR",Batang,"Iowan Old Style",Georgia,serif;
+    font-weight:400; color:#26241F; letter-spacing:-.01em;
+  }
+  html[data-theme="paper"] .qtext:empty:before{color:#C0BAB0}
+  html[data-theme="paper"] .qfoot{font-size:9px; color:#C0BAB0; letter-spacing:.04em}
+</style>
 </head>
 <body>
 <div class="win">
   <div class="bar">
-    <div class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></div>
     <div class="ttl" id="ttl">오늘의 다짐</div>
     <div class="spacer"></div>
     <div class="tz">SEOUL · KST</div>
@@ -132,6 +179,8 @@
   var q = new URLSearchParams(location.search);
   var THEMES = ['cream','sage','pastel','navy','blush','emerald'];
   var theme = (q.get('theme') || 'cream').toLowerCase();
+  if(theme === 'sage') theme = 'paper';
+  if(THEMES.indexOf('paper') < 0) THEMES.push('paper');
   document.documentElement.setAttribute('data-theme', THEMES.indexOf(theme) >= 0 ? theme : 'cream');
   var title = (q.get('title') || '').trim() || '오늘의 다짐';
   document.getElementById('ttl').textContent = title;
