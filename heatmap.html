@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study & Routine Streak Heatmap</title>
+<style>
+:root{--bg:#F7F2E7;--card:#FFFFFF;--ink:#1F2421;--sub:#6B726E;--line:#E5DFD3;--cell0:#EFECE4;--cell1:#CFE1D1;--cell2:#8FB899;--cell3:#4A825C;--cell4:#1B4332;--acc:#1B4332}
+[data-theme="dark"]{--bg:#191919;--card:#222224;--ink:#F3F4F6;--sub:#9CA3AF;--line:#333336;--cell0:#2D2D30;--cell1:#1E3A5F;--cell2:#2563EB;--cell3:#60A5FA;--cell4:#93C5FD;--acc:#60A5FA}
+[data-theme="swiss"]{--bg:#FFFFFF;--card:#FAFAFA;--ink:#111111;--sub:#666666;--line:#E5E5E3;--cell0:#F0F0EE;--cell1:#BBF7D0;--cell2:#4ADE80;--cell3:#16A34A;--cell4:#14532D;--acc:#14532D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.title{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.stats{display:flex;gap:16px;font-size:12.5px;color:var(--sub)}
+.stats b{color:var(--ink);font-size:14px}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{height:30px;padding:0 12px;border-radius:6px;border:0;background:var(--acc);color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn-sub{background:transparent;color:var(--sub);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.cell{aspect-ratio:1/1;border-radius:3px;background:var(--cell0);cursor:pointer;transition:transform .1s}
+.cell:hover{transform:scale(1.18);outline:1.5px solid var(--ink)}
+.cell[data-lv="1"]{background:var(--cell1)}.cell[data-lv="2"]{background:var(--cell2)}.cell[data-lv="3"]{background:var(--cell3)}.cell[data-lv="4"]{background:var(--cell4)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--sub)}
+.legend{display:flex;align-items:center;gap:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="title" id="wTitle">100일 연속 학습 잔디밭</div>
+      <div class="stats">
+        <span>연속 <b id="streak">0</b>일</span>
+        <span>누적 <b id="total">0</b>일</span>
+        <span>달성률 <b id="rate">0</b>%</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="todayBtn">오늘 인증 +1</button>
+      <button class="btn btn-sub" id="resetBtn">초기화</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">
+    <span>칸을 클릭하면 0~4단계 강도가 바뀝니다 (자동 저장)</span>
+    <span class="legend">적음 <i style="background:var(--cell0)"></i><i style="background:var(--cell1)"></i><i style="background:var(--cell2)"></i><i style="background:var(--cell3)"></i><i style="background:var(--cell4)"></i> 많음</span>
+  </div>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+if (p.get('theme')) document.documentElement.setAttribute('data-theme', p.get('theme'));
+if (p.get('title')) document.getElementById('wTitle').textContent = p.get('title');
+const KEY = 'ccomcha_heatmap_' + (p.get('id') || 'default');
+const DAYS = 100;
+let data = JSON.parse(localStorage.getItem(KEY) || 'null') || Array.from({length: DAYS}, (_, i) => i >= DAYS - 14 ? (i % 3 === 0 ? 2 : i % 2 === 0 ? 3 : 1) : 0);
+
+function render() {
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  data.forEach((lv, idx) => {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    d.dataset.lv = lv;
+    d.title = `Day ${idx + 1} · 강도 ${lv}`;
+    d.onclick = () => { data[idx] = (data[idx] + 1) % 5; save(); };
+    g.appendChild(d);
+  });
+  let streak = 0;
+  for (let i = data.length - 1; i >= 0; i--) {
+    if (data[i] > 0) streak++; else break;
+  }
+  const done = data.filter(v => v > 0).length;
+  document.getElementById('streak').textContent = streak;
+  document.getElementById('total').textContent = done;
+  document.getElementById('rate').textContent = Math.round((done / DAYS) * 100);
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(data)); render(); }
+document.getElementById('todayBtn').onclick = () => { data[DAYS - 1] = Math.min(4, data[DAYS - 1] + 1); save(); };
+document.getElementById('resetBtn').onclick = () => { data = Array(DAYS).fill(0); save(); };
+render();
+</script>
+</body>
+</html>

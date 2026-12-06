@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1인 사업 매출 목표 게이지</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;background:#191919;color:#F3F4F6;padding:16px}
+.card{background:#222224;border:1px solid #333336;border-radius:10px;padding:18px;max-width:680px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.top h3{font-size:15px;font-weight:700}
+.top b{font-size:20px;color:#60A5FA}
+.bar{height:12px;background:#2D2D30;border-radius:999px;overflow:hidden;margin-bottom:14px}
+.fill{height:100%;background:linear-gradient(90deg,#2563EB,#60A5FA);width:0%;transition:width .3s}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.field label{display:block;font-size:11px;color:#9CA3AF;margin-bottom:4px}
+.field input{width:100%;height:32px;background:#191919;border:1px solid #3F3F46;border-radius:6px;color:#fff;padding:0 8px;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <h3>이번 달 매출 달성률</h3>
+    <b id="pct">0%</b>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="inputs">
+    <div class="field"><label>목표 매출(원)</label><input id="goal" type="number" value="5000000"></div>
+    <div class="field"><label>현재 매출(원)</label><input id="cur" type="number" value="3200000"></div>
+    <div class="field"><label>예상 순수익(85%)</label><input id="net" readonly></div>
+  </div>
+</div>
+<script>
+const KEY = 'ccomcha_biz_kpi';
+const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+if (saved) { document.getElementById('goal').value = saved.g; document.getElementById('cur').value = saved.c; }
+function calc() {
+  const g = Math.max(1, +document.getElementById('goal').value || 0);
+  const c = Math.max(0, +document.getElementById('cur').value || 0);
+  const p = Math.min(100, Math.round((c / g) * 100));
+  document.getElementById('pct').textContent = p + '%';
+  document.getElementById('fill').style.width = p + '%';
+  document.getElementById('net').value = Math.round(c * 0.85).toLocaleString() + '원';
+  localStorage.setItem(KEY, JSON.stringify({g, c}));
+}
+document.getElementById('goal').oninput = calc;
+document.getElementById('cur').oninput = calc;
+calc();
+</script>
+</body>
+</html>

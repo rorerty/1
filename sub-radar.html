@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subscription Saver Simulator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;background:#fff;color:#111;padding:16px}
+.card{border:1px solid #E5E5E3;border-radius:10px;padding:18px;max-width:680px;margin:0 auto;background:#FAFAFA}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.head h3{font-size:15px;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.box{background:#fff;border:1px solid #E5E5E3;border-radius:8px;padding:10px 12px}
+.box small{display:block;font-size:11px;color:#666}
+.box b{font-size:16px;font-weight:800;color:#14532D}
+.list{display:grid;gap:6px}
+.row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E5E5E3;border-radius:8px;padding:9px 12px;font-size:13px;cursor:pointer}
+.row.cut{background:#FEF2F2;border-color:#FECACA;text-decoration:line-through;color:#991B1B}
+.add{display:flex;gap:6px;margin-top:12px}
+.add input{flex:1;height:32px;padding:0 10px;border:1px solid #D4D4D2;border-radius:6px;font:inherit;font-size:12.5px}
+.add button{height:32px;padding:0 14px;border:0;border-radius:6px;background:#111;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <h3>구독 레이더 · 해지 절약 시뮬레이터</h3>
+    <span style="font-size:11.5px;color:#666">항목을 클릭하면 해지 시 절약액이 계산됩니다</span>
+  </div>
+  <div class="kpi">
+    <div class="box"><small>유지 월 지출</small><b id="keep" style="color:#111">0원</b></div>
+    <div class="box"><small>월 절약 가능</small><b id="saveM">0원</b></div>
+    <div class="box"><small>연간 절약액</small><b id="saveY">0원</b></div>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="add">
+    <input id="nName" placeholder="구독명 (예: 넷플릭스)">
+    <input id="nPrice" type="number" placeholder="월 금액(원)" style="max-width:120px">
+    <button id="addBtn">추가</button>
+  </div>
+</div>
+<script>
+const KEY = 'ccomcha_sub_sim';
+let items = JSON.parse(localStorage.getItem(KEY) || 'null') || [
+  {name:'유튜브 프리미엄', price:14900, cut:false},
+  {name:'OTT 스트리밍', price:13500, cut:true},
+  {name:'클라우드 저장소', price:4400, cut:false},
+  {name:'안 쓰는 멤버십', price:9900, cut:true}
+];
+function render() {
+  const l = document.getElementById('list');
+  l.innerHTML = '';
+  let keep = 0, save = 0;
+  items.forEach((it, i) => {
+    if (it.cut) save += it.price; else keep += it.price;
+    const r = document.createElement('div');
+    r.className = 'row' + (it.cut ? ' cut' : '');
+    r.innerHTML = `<span>${it.name}</span><b>${it.price.toLocaleString()}원/월</b>`;
+    r.onclick = () => { items[i].cut = !items[i].cut; persist(); };
+    l.appendChild(r);
+  });
+  document.getElementById('keep').textContent = keep.toLocaleString() + '원';
+  document.getElementById('saveM').textContent = save.toLocaleString() + '원';
+  document.getElementById('saveY').textContent = (save * 12).toLocaleString() + '원';
+}
+function persist() { localStorage.setItem(KEY, JSON.stringify(items)); render(); }
+document.getElementById('addBtn').onclick = () => {
+  const n = document.getElementById('nName').value.trim();
+  const v = parseInt(document.getElementById('nPrice').value, 10);
+  if (n && v > 0) { items.push({name:n, price:v, cut:false}); document.getElementById('nName').value=''; document.getElementById('nPrice').value=''; persist(); }
+};
+render();
+</script>
+</body>
+</html>
