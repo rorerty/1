@@ -369,7 +369,7 @@
   document.title = label;
 
   document.getElementById('cur').textContent = money(current, unit);
-  document.getElementById('goal').textContent = goal ? '/ ' + money(goal, unit) : '/ 목표 없음';
+  document.getElementById('goal').textContent = goal ? money(goal, unit) : '목표 없음';
 
   var pct = goal > 0 ? (current / goal * 100) : 0;
   var shown = Math.max(0, pct);
