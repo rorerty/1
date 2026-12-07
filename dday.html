@@ -382,6 +382,8 @@
 
   var target = ymd(q.get('date') || q.get('target'));
   var start  = ymd(q.get('start'));
+  // 시작일이 없으면 목표일이 속한 달의 1일을 시작점으로 사용 (월간 진행률)
+  if(!start && target){ start = {y:target.y, m:target.m, d:1, t:Date.UTC(target.y, target.m-1, 1)}; }
   var numEl = document.getElementById('num');
   var preEl = document.getElementById('pre');
 
