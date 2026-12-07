@@ -71,7 +71,7 @@
   </header>
   <div class="grid" id="grid"></div>
   <footer>
-    권장 높이 — D-Day 240px · 타이머 280px · 매트릭스 420px · 게이지 240px · 시계 240px.<br>
+    권장 높이 — 카운트다운 220px · D-Day 240px · 타이머 280px · 매트릭스 420px · 게이지 240px · 시계 240px.<br>
     데이터는 브라우저 localStorage에 저장됩니다(같은 기기·같은 브라우저). 위젯마다 <code>key=</code> 파라미터로 저장 공간을 분리할 수 있습니다.
   </footer>
 </div>
@@ -79,6 +79,7 @@
 (function(){
   var BASE = location.pathname.replace(/index\.html$/, '');
   var W = [
+    {f:'countdown.html', n:'이벤트 카운트다운', d:'일·시·분·초 실시간 카운트다운. 화이트 모노톤 3단 레이아웃, 남은 시간·경과 바.', h:240, demo:'countdown.html?tag=Event+Countdown&title=건강운동관리사+필기&date=2027-05-15&start=2026-11-01'},
     {f:'dday.html', n:'D-Day 카운터', d:'시험일·마감일까지 남은 날과 진행률. 오늘 날짜·시간 실시간 표시.', h:250, demo:'dday.html?title=건강운동관리사+필기&date=2027-05-15&start=2026-11-01'},
     {f:'pomodoro.html', n:'집중 타이머', d:'25/50분 포모도로, 오늘 완료 세션 카운터, 알림음·화이트노이즈.', h:280, demo:'pomodoro.html?title=집중+타이머', height:280},
     {f:'matrix.html', n:'4분면 포커스 보드', d:'드래그 앤 드롭 아이젠하워 매트릭스. 입력 후 Enter로 바로 추가.', h:420, demo:'matrix.html?title=오늘의+포커스'},
